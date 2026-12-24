@@ -1,6 +1,10 @@
 # CookbookCloud (`nishanth-test`)
 
+**Live Web App (GitHub Pages):** https://premanantham.github.io/nishanth-test/
+
 A full-stack **Digital Family Cookbook** web application built across all **25 Steps for Application Development** — turning handwritten recipe cards into enhanced, OCR-digitized, scalable, story-filled heirloom recipes.
+
+> **GitHub Pages mode** runs the complete interactive CookbookCloud web app (login/registration, dashboard, image enhancement canvas, live Tesseract.js OCR, smart text extraction, serving scaler, search/filters, editing, sharing, JSON export) directly in your browser using `localStorage`. Clone and run `npm start` for the full Node.js/Express + SQLite multi-user server.
 
 ---
 

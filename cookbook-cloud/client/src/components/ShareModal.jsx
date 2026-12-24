@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Copy, Link2, Share2, Trash2, X, ExternalLink } from 'lucide-react';
-import { api } from '../api.js';
+import { api, shareUrl } from '../api.js';
 import { useToast } from './Toast.jsx';
 
 export default function ShareModal({ recipe, onClose }) {
@@ -28,7 +28,7 @@ export default function ShareModal({ recipe, onClose }) {
     loadShares();
   }, [recipe.id]);
 
-  const buildUrl = (token) => `${window.location.origin}/share/${token}`;
+  const buildUrl = (token) => shareUrl(token);
 
   const handleCopy = async (token) => {
     try {
@@ -183,7 +183,7 @@ export default function ShareModal({ recipe, onClose }) {
                         <button className="icon-btn" title="Copy link" onClick={() => handleCopy(s.token)}>
                           <Copy size={14} />
                         </button>
-                        <a className="icon-btn" href={`/share/${s.token}`} target="_blank" rel="noreferrer" title="Open shared page">
+                        <a className="icon-btn" href={buildUrl(s.token)} target="_blank" rel="noreferrer" title="Open shared page">
                           <ExternalLink size={14} />
                         </a>
                         <button className="icon-btn" title="Revoke link" onClick={() => handleRevoke(s.id)} style={{ color: 'var(--danger)' }}>

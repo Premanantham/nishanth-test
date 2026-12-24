@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Plus, Trash2, ArrowUp, ArrowDown, Save, ImagePlus, ArrowLeft } from 'lucide-react';
-import { api } from '../api.js';
+import { api, assetUrl } from '../api.js';
 import { useToast } from '../components/Toast.jsx';
 
 export default function RecipeEditorPage() {
@@ -301,7 +301,7 @@ export default function RecipeEditorPage() {
 
           {form.original_image_path && (
             <img
-              src={form.processed_image_path || form.original_image_path}
+              src={assetUrl(form.processed_image_path || form.original_image_path)}
               alt="Attached recipe preview"
               style={{ maxWidth: 280, borderRadius: 10, border: '1px solid var(--border)' }}
             />

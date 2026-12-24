@@ -20,7 +20,7 @@ import {
   ScanLine,
   X,
 } from 'lucide-react';
-import { api } from '../api.js';
+import { api, assetUrl } from '../api.js';
 import { useToast } from '../components/Toast.jsx';
 import ShareModal from '../components/ShareModal.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
@@ -116,10 +116,11 @@ export default function RecipeDetailPage() {
   const isScaled = Math.abs(targetServings - baseServings) > 0.01;
   const hasOriginal = Boolean(recipe.original_image_path);
   const hasProcessed = Boolean(recipe.processed_image_path) && recipe.processed_image_path !== recipe.original_image_path;
-  const shownImage =
+  const shownImage = assetUrl(
     imageMode === 'processed' && recipe.processed_image_path
       ? recipe.processed_image_path
-      : recipe.original_image_path || recipe.processed_image_path;
+      : recipe.original_image_path || recipe.processed_image_path
+  );
 
   return (
     <div>

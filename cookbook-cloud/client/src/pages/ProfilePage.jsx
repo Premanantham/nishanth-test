@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Copy, RefreshCw, Download, KeyRound, Users, Save } from 'lucide-react';
-import { api } from '../api.js';
+import { api, IS_STATIC_DEMO } from '../api.js';
+import { buildStaticExportData } from '../utils/demoBackend.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../components/Toast.jsx';
 import { initialsOf } from '../components/Layout.jsx';
@@ -124,9 +125,29 @@ export default function ProfilePage() {
           <h1>Profile & Family Cookbook</h1>
           <p>Manage your personal kitchen profile, family heritage details, member invites, and full cookbook backup.</p>
         </div>
-        <a href="/api/export-cookbook" className="btn btn-secondary btn-sm">
-          <Download size={14} /> Export Family Cookbook (.json)
-        </a>
+        {IS_STATIC_DEMO ? (
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => {
+              const payload = buildStaticExportData();
+              const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'cookbook-cloud-export.json';
+              a.click();
+              URL.revokeObjectURL(url);
+              toast.success('Exported family cookbook JSON.');
+            }}
+          >
+            <Download size={14} /> Export Family Cookbook (.json)
+          </button>
+        ) : (
+          <a href="/api/export-cookbook" className="btn btn-secondary btn-sm">
+            <Download size={14} /> Export Family Cookbook (.json)
+          </a>
+        )}
       </div>
 
       <div className="detail-layout">

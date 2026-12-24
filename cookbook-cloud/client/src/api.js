@@ -1,4 +1,27 @@
+import { handleStaticApi } from './utils/demoBackend.js';
+
+export const IS_STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === 'true';
+
+export function assetUrl(urlPath) {
+  if (!urlPath) return null;
+  if (/^(data:|blob:|https?:\/\/)/.test(urlPath)) return urlPath;
+  if (IS_STATIC_DEMO && urlPath.startsWith('/uploads/')) {
+    return `.${urlPath}`;
+  }
+  return urlPath;
+}
+
+export function shareUrl(token) {
+  if (IS_STATIC_DEMO) {
+    return `${window.location.origin}${window.location.pathname}#/share/${token}`;
+  }
+  return `${window.location.origin}/share/${token}`;
+}
+
 export async function apiRequest(path, { method = 'GET', body, headers = {}, isFormData = false } = {}) {
+  if (IS_STATIC_DEMO) {
+    return handleStaticApi(path, { method, body, isFormData });
+  }
   const opts = {
     method,
     credentials: 'include',

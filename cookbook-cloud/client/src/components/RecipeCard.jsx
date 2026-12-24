@@ -2,9 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Heart, ScanLine, Users, BookOpen } from 'lucide-react';
 import { formatMinutes } from '../utils/recipeMath.js';
+import { assetUrl } from '../api.js';
 
 export default function RecipeCard({ recipe, onToggleFavorite }) {
-  const imageSrc = recipe.processed_image_path || recipe.original_image_path;
+  const imageSrc = assetUrl(recipe.processed_image_path || recipe.original_image_path);
 
   return (
     <article className="recipe-card">

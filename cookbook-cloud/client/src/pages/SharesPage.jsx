@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Copy, ExternalLink, Trash2, Share2 } from 'lucide-react';
-import { api } from '../api.js';
+import { api, shareUrl } from '../api.js';
 import { useToast } from '../components/Toast.jsx';
 
 export default function SharesPage() {
@@ -25,7 +25,7 @@ export default function SharesPage() {
   }, []);
 
   const copyLink = async (token) => {
-    const url = `${window.location.origin}/share/${token}`;
+    const url = shareUrl(token);
     try {
       await navigator.clipboard.writeText(url);
       toast.success('Copied share link!');
@@ -118,7 +118,7 @@ export default function SharesPage() {
                               <button className="icon-btn" title="Copy link" onClick={() => copyLink(s.token)}>
                                 <Copy size={14} />
                               </button>
-                              <a className="icon-btn" href={`/share/${s.token}`} target="_blank" rel="noreferrer" title="Open link">
+                              <a className="icon-btn" href={shareUrl(s.token)} target="_blank" rel="noreferrer" title="Open link">
                                 <ExternalLink size={14} />
                               </a>
                               <button className="icon-btn" title="Revoke" style={{ color: 'var(--danger)' }} onClick={() => revoke(s.id)}>

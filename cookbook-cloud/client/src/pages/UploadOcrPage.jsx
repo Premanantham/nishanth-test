@@ -14,7 +14,7 @@ import {
   CheckCircle2,
   Image as ImageIcon,
 } from 'lucide-react';
-import { api } from '../api.js';
+import { api, assetUrl } from '../api.js';
 import { useToast } from '../components/Toast.jsx';
 import CompareSlider from '../components/CompareSlider.jsx';
 import {
@@ -232,8 +232,8 @@ export default function UploadOcrPage() {
       // Upload original image (keep sample path directly if it's already a server sample)
       if (originalFile) {
         origPath = await uploadDataBlob(originalFile, originalFile.name || 'original.png');
-      } else if (originalPreviewUrl.startsWith('/uploads/sample-')) {
-        origPath = originalPreviewUrl;
+      } else if (originalPreviewUrl.startsWith('/uploads/sample-') || originalPreviewUrl.startsWith('./uploads/sample-')) {
+        origPath = originalPreviewUrl.replace(/^\.\//, '/');
       }
 
       // Upload enhanced processed image from canvas
@@ -370,7 +370,7 @@ export default function UploadOcrPage() {
                 {samples.map((s) => (
                   <div key={s.id} className="card-subtle" style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: 14 }}>
                     <img
-                      src={s.url}
+                      src={assetUrl(s.url)}
                       alt={s.title}
                       style={{ width: '100%', height: 135, objectFit: 'cover', borderRadius: 8, border: '1px solid var(--border)' }}
                     />
@@ -379,7 +379,7 @@ export default function UploadOcrPage() {
                     <button
                       type="button"
                       className="btn btn-secondary btn-sm"
-                      onClick={() => loadSourceImage(s.url)}
+                      onClick={() => loadSourceImage(assetUrl(s.url))}
                     >
                       <ScanLine size={14} /> Load & Process Card
                     </button>

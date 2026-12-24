@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Clock, Users, Printer, Lightbulb, ScrollText, Minus, Plus, Timer } from 'lucide-react';
-import { api } from '../api.js';
+import { api, assetUrl } from '../api.js';
 import { BrandMark } from '../components/Layout.jsx';
 import { formatMinutes, scaleIngredientQuantity } from '../utils/recipeMath.js';
 
@@ -47,7 +47,7 @@ export default function SharedPublicPage() {
   const { share, recipe } = data;
   const baseServings = Number(recipe.servings) || 4;
   const isScaled = Math.abs(targetServings - baseServings) > 0.01;
-  const imgSrc = recipe.original_image_path || recipe.processed_image_path;
+  const imgSrc = assetUrl(recipe.original_image_path || recipe.processed_image_path);
 
   return (
     <div style={{ maxWidth: 980, margin: '0 auto', padding: '26px 20px 64px' }}>
