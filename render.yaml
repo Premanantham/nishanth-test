@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cookbook-cloud
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"

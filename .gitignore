@@ -1,0 +1,10 @@
+node_modules/
+cookbook-cloud/client/dist/
+cookbook-cloud/server/data/
+cookbook-cloud/backups/
+cookbook-cloud/eng.traineddata
+*.log
+*.exe
+.env
+.DS_Store
+Thumbs.db

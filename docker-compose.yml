@@ -1,0 +1,21 @@
+services:
+  cookbook-cloud:
+    build: .
+    container_name: cookbook-cloud
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DB_PATH: /app/data/cookbook.db
+      UPLOAD_DIR: /app/uploads
+      COOKIE_SECURE: "false"
+      SEED_DEMO_DATA: "true"
+    volumes:
+      - cookbook_data:/app/data
+      - cookbook_uploads:/app/uploads
+
+volumes:
+  cookbook_data:
+  cookbook_uploads:
