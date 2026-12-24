@@ -1,0 +1,9 @@
+{
+  "appId": "com.cookbookcloud.app",
+  "appName": "CookbookCloud",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
