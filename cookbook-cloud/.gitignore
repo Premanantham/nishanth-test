@@ -1,0 +1,11 @@
+node_modules/
+client/dist/
+server/data/
+server/uploads/*
+!server/uploads/.gitkeep
+!server/uploads/sample-*.png
+backups/
+.env
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+services:
+  cookbook-cloud:
+    build: .
+    container_name: cookbook-cloud
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DB_PATH: /app/data/cookbook.db
+      UPLOAD_DIR: /app/uploads
+      COOKIE_SECURE: "false"
+      SEED_DEMO_DATA: "true"
+      # Optional: plug in a cloud Vision API provider
+      # VISION_API_URL: https://your-ocr-endpoint/ocr
+      # VISION_API_KEY: your-key
+    volumes:
+      - cookbook_data:/app/data
+      - cookbook_uploads:/app/uploads
+
+volumes:
+  cookbook_data:
+  cookbook_uploads:
